@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, polished workspace for organizing home improvement projects, budgets, materials, tasks, and measurements.">
+  <title>Haven — Home Project Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Haven home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>haven<span class="brand-dot">.</span><small>HOME PROJECT PLANNER</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-view="budget"><span class="nav-icon">$</span> Budget</button>
+        <button class="nav-item" data-view="materials"><span class="nav-icon">◇</span> Materials</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span> Tasks</button>
+        <button class="nav-item" data-view="measurements"><span class="nav-icon">⌗</span> Measurements</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Keep your plans, costs, and to-dos in one place.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Saved on this device</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-save"><span class="status-dot"></span> Saved on this device</span>
+          <button class="replay-tutorial-button" id="replayTutorialBtn" type="button">Replay walkthrough</button>
+          <button class="avatar" title="Local demo profile">HP</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="pageEyebrow">YOUR PROJECT AT A GLANCE</div>
+            <h1 id="pageTitle">Good things take a plan<span>.</span></h1>
+            <p id="pageSubtitle">A clearer view of your home project, from first idea to final detail.</p>
+          </div>
+          <button class="button button-primary" id="quickAddBtn"><span>＋</span> Quick add</button>
+        </div>
+
+        <section class="project-strip">
+          <div class="project-symbol">⌂</div>
+          <div class="project-meta">
+            <span class="micro-label">CURRENT PROJECT</span>
+            <input id="projectName" class="project-name-input" value="My Home Project" aria-label="Project name">
+            <span class="project-date" id="projectDate">Make this space your own</span>
+          </div>
+          <div class="project-budget-edit">
+            <label for="plannedBudget">PLANNED BUDGET</label>
+            <div class="budget-input-wrap"><span>$</span><input id="plannedBudget" type="number" min="0" step="0.01" value="5000"></div>
+          </div>
+          <div class="project-edit-note">✎ <span>Changes save when you finish editing</span></div>
+        </section>
+
+        <section id="view-overview" class="view active">
+          <div class="section-topline"><div><h2>Project overview</h2><p>Here's where your project stands today.</p></div><span class="date-chip" id="todayLabel"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card stat-dark"><div class="stat-head"><span>PLANNED BUDGET</span><span class="stat-icon">◈</span></div><div class="stat-value" id="statPlanned">$5,000</div><div class="stat-foot">Your project spending limit</div><div class="stat-decoration"></div></article>
+            <article class="stat-card"><div class="stat-head"><span>ACTUAL SPENDING</span><span class="stat-icon teal">↗</span></div><div class="stat-value" id="statSpent">$0</div><div class="stat-foot"><span class="positive-dot"></span> Recorded expenses</div></article>
+            <article class="stat-card"><div class="stat-head"><span>BUDGET REMAINING</span><span class="stat-icon gold">◎</span></div><div class="stat-value" id="statRemaining">$5,000</div><div class="stat-foot" id="remainingFoot">Available to plan with</div></article>
+            <article class="stat-card"><div class="stat-head"><span>TASKS COMPLETED</span><span class="stat-icon lavender">✓</span></div><div class="stat-value" id="statTasks">0<span class="stat-small"> / 0</span></div><div class="progress-track"><div id="taskProgressBar"></div></div><div class="stat-foot" id="taskProgressText">Your project progress</div></article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel budget-panel">
+              <div class="panel-heading"><div><h3>Budget snapshot</h3><p>Estimated vs. actual project costs</p></div><button class="text-button" data-goto="budget">View budget <span>→</span></button></div>
+              <div class="budget-visual">
+                <div class="donut-wrap"><div class="donut" id="budgetDonut"><div class="donut-center"><strong id="donutPercent">0%</strong><span>of budget used</span></div></div></div>
+                <div class="legend">
+                  <div><i class="legend-dot spent"></i><span>Spent so far</span><strong id="legendSpent">$0</strong></div>
+                  <div><i class="legend-dot left"></i><span>Remaining</span><strong id="legendRemaining">$5,000</strong></div>
+                </div>
+              </div>
+              <div class="budget-caption"><span>Spending progress</span><strong id="budgetProgressLabel">0% used</strong></div>
+              <div class="wide-progress"><div id="budgetProgressBar"></div></div>
+            </article>
+
+            <article class="panel tasks-panel">
+              <div class="panel-heading"><div><h3>Next up</h3><p>Your upcoming project tasks</p></div><button class="text-button" data-goto="tasks">All tasks <span>→</span></button></div>
+              <div id="upcomingTasks" class="upcoming-list"><div class="empty-state compact"><span>✦</span><strong>A fresh start</strong><p>Add a task to see it here.</p></div></div>
+            </article>
+          </div>
+
+          <div class="dashboard-feature-grid">
+            <article class="panel feature-panel" id="gettingStartedPanel">
+              <div class="panel-heading"><div><h3>Getting started</h3><p>A few simple steps to set up your project.</p></div><span class="feature-icon">✦</span></div>
+              <div class="setup-progress"><div class="setup-progress-track"><span id="setupProgressBar"></span></div><strong id="setupProgressText">0 of 5 complete</strong></div>
+              <div class="setup-checklist" id="setupChecklist"></div>
+            </article>
+            <article class="panel feature-panel" id="milestonesPanel">
+              <div class="panel-heading"><div><h3>Project progress</h3><p>Check off each stage as your project moves forward.</p></div><span class="feature-icon">◎</span></div>
+              <div class="milestone-summary"><strong id="milestoneProgressText">0 of 5 stages complete</strong><span id="milestonePercent">0%</span></div>
+              <div class="setup-progress-track milestone-track"><span id="milestoneProgressBar"></span></div>
+              <div class="milestone-list" id="milestoneList"></div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel activity-panel"><div class="panel-heading"><div><h3>Materials at a glance</h3><p>Items on your shopping list</p></div><button class="text-button" data-goto="materials">View list <span>→</span></button></div><div class="mini-materials" id="miniMaterials"><div class="empty-state compact"><span>◇</span><strong>No materials yet</strong><p>Add supplies as you plan.</p></div></div></article>
+            <article class="panel feature-panel" id="spendingBreakdownPanel"><div class="panel-heading"><div><h3>Spending by category</h3><p>See where your recorded expenses are going.</p></div><button class="text-button" data-goto="budget">View budget <span>→</span></button></div><div id="spendingBreakdown" class="spending-breakdown"></div></article>
+          </div>
+          <div class="tip-panel overview-tip"><div class="tip-spark">✳</div><div class="eyebrow">A LITTLE REMINDER</div><h3>Plan first.<br>Enjoy the progress.</h3><p>Breaking a big project into smaller steps makes it easier to manage.</p></div>
+        </section>
+
+        <section id="view-budget" class="view">
+          <div class="section-topline"><div><h2>Your project budget</h2><p>Keep estimates and real expenses together.</p></div><button class="button button-primary" id="addExpenseBtn">＋ Add expense</button></div>
+          <div class="table-summary"><div><span>ESTIMATED TOTAL</span><strong id="budgetEstimated">$0</strong></div><div><span>ACTUAL TOTAL</span><strong id="budgetActual">$0</strong></div><div><span>DIFFERENCE</span><strong id="budgetDifference">$0</strong></div></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div><h3>Expense list</h3><p>Track what you expect to spend and what you actually spend.</p></div><input class="search-input" id="budgetSearch" placeholder="Search expenses..." aria-label="Search expenses"></div><div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>ESTIMATED</th><th>ACTUAL</th><th>DIFFERENCE</th><th>PAID</th><th>ACTIONS</th></tr></thead><tbody id="budgetRows"></tbody></table></div><div id="budgetEmpty" class="empty-state"><span>$</span><strong>No expenses added</strong><p>Add your first expense to start tracking your budget.</p></div></div>
+        </section>
+
+        <section id="view-materials" class="view">
+          <div class="section-topline"><div><h2>Materials & supplies</h2><p>Keep your shopping list organized before work begins.</p></div><button class="button button-primary" id="addMaterialBtn">＋ Add material</button></div>
+          <div class="table-summary"><div><span>ITEMS ON LIST</span><strong id="materialCount">0</strong></div><div><span>PURCHASED</span><strong id="materialPurchased">0</strong></div><div><span>ESTIMATED TOTAL</span><strong id="materialTotal">$0</strong></div></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div><h3>Shopping list</h3><p>Update quantities, prices, and purchase status.</p></div><input class="search-input" id="materialSearch" placeholder="Search materials..." aria-label="Search materials"></div><div class="table-scroll"><table><thead><tr><th>ITEM</th><th>ROOM / AREA</th><th>QUANTITY</th><th>UNIT PRICE</th><th>TOTAL</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="materialRows"></tbody></table></div><div id="materialEmpty" class="empty-state"><span>◇</span><strong>Your list is ready</strong><p>Add materials and supplies you may need.</p></div></div>
+        </section>
+
+        <section id="view-tasks" class="view">
+          <div class="section-topline"><div><h2>Project tasks</h2><p>Turn your plans into manageable next steps.</p></div><button class="button button-primary" id="addTaskBtn">＋ Add task</button></div>
+          <div class="task-summary-cards"><div class="mini-stat"><span class="mini-stat-icon mint">✓</span><div><strong id="taskTotal">0</strong><span>Total tasks</span></div></div><div class="mini-stat"><span class="mini-stat-icon blue-bg">◷</span><div><strong id="taskInProgress">0</strong><span>In progress</span></div></div><div class="mini-stat"><span class="mini-stat-icon gold-bg">★</span><div><strong id="taskDone">0</strong><span>Completed</span></div></div></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div><h3>Task list</h3><p>Change a task's status as your project moves forward.</p></div><select class="search-input filter-select" id="taskFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option>Not started</option><option>In progress</option><option>Waiting</option><option>Complete</option></select></div><div class="table-scroll"><table><thead><tr><th>TASK</th><th>ROOM / AREA</th><th>PRIORITY</th><th>DUE DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="taskRows"></tbody></table></div><div id="taskEmpty" class="empty-state"><span>✓</span><strong>Nothing on the list yet</strong><p>Add a task to give your project its first step.</p></div></div>
+        </section>
+
+        <section id="view-measurements" class="view">
+          <div class="section-topline"><div><h2>Measurements & notes</h2><p>Keep useful dimensions and project notes in one place.</p></div><button class="button button-primary" id="addMeasurementBtn">＋ Add measurement</button></div>
+          <div class="panel table-panel"><div class="table-toolbar"><div><h3>Measurement log</h3><p>Record room dimensions and other planning details.</p></div><span class="subtle-note">Always verify measurements before purchasing or building.</span></div><div class="table-scroll"><table><thead><tr><th>ROOM / AREA</th><th>ITEM</th><th>LENGTH</th><th>WIDTH</th><th>HEIGHT</th><th>UNIT</th><th>ACTIONS</th></tr></thead><tbody id="measurementRows"></tbody></table></div><div id="measurementEmpty" class="empty-state"><span>⌗</span><strong>No measurements recorded</strong><p>Add a room or item to start your measurement log.</p></div></div>
+        </section>
+
+        <footer class="app-footer">
+          <span>HAVEN <b>·</b> HOME PROJECT PLANNER</span>
+          <span>Your project information stays in this browser on this device.</span>
+          <button id="exportPdf">Export PDF</button>
+          <button id="exportData">Export backup</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="tutorial-spotlight hidden" id="tutorialSpotlight" aria-hidden="true"></div>
+  <div class="tutorial-overlay" id="tutorialOverlay" aria-hidden="true">
+    <section class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+      <div class="tutorial-top"><span class="tutorial-kicker">WELCOME TO HAVEN</span><span class="tutorial-count" id="tutorialCount">STEP 1 OF 5</span></div>
+      <div class="tutorial-progress"><span id="tutorialProgress"></span></div>
+      <h2 id="tutorialTitle">Your project at a glance</h2>
+      <p id="tutorialDescription">This is your overview. It brings the important parts of your project together.</p>
+      <div class="tutorial-tip" id="tutorialTip">During this tour, the example project shows you how the planner works. Your own workspace will be empty when you finish.</div>
+      <div class="tutorial-actions">
+        <button class="tutorial-skip" id="tutorialSkip">Skip walkthrough</button>
+        <div class="tutorial-next-actions"><button class="button button-quiet" id="tutorialBack" disabled>Back</button><button class="button button-primary" id="tutorialNext">Next</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><span class="eyebrow">PROJECT WORKSPACE</span><h2 id="modalTitle">Add an item</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="entryForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="cancelModal">Cancel</button><button type="submit" class="button button-primary">Save item</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
